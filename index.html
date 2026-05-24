@@ -1,0 +1,1978 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart TOEFL Writing Practice Test 1-5</title>
+  <style>
+    :root{--green:#0a6f68;--green2:#2f8984;--dark:#073f3c;--line:#cbd6d4;--bg:#bcbcbc;--text:#151515;--good:#247a3b;--bad:#b13f35}
+    *{box-sizing:border-box}
+    body{margin:0;height:100vh;overflow:hidden;background:var(--bg);font-family:Arial,"Malgun Gothic",sans-serif;color:var(--text)}
+    .top{height:66px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 calc((100vw - min(1280px,100vw))/2 + 6px)}
+    .top-brand{font-size:20px;font-weight:900;white-space:nowrap}
+    .top-actions{display:flex;align-items:center;gap:8px}
+    .tool{height:50px;min-width:116px;border:1px solid rgba(255,255,255,.75);border-radius:14px;background:var(--green2);color:#fff;font-size:17px;font-weight:800}
+    .next{height:50px;min-width:118px;border:0;border-radius:14px;background:#fff;color:#08746d;font-size:17px;font-weight:900}
+    .chev{font-size:28px;vertical-align:-2px;margin-left:10px}
+    .wrap{height:calc(100vh - 66px);display:grid;grid-template-rows:34px 1fr;background:#b9b9b9}
+    .subbar{width:min(1280px,100vw);margin:0 auto;background:#fff;border-bottom:1px solid #000;display:flex;align-items:center;gap:16px;padding:0 44px;font-size:18px;font-weight:800}
+    .subbar .sep{height:20px;width:2px;background:#b8b8b8}
+    .panel{width:min(1280px,100vw);height:100%;min-height:0;margin:0 auto;background:#fff;border:1px solid #111;border-top:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+    .timer-row{height:48px;display:flex;align-items:center;justify-content:flex-end;padding:0 34px;font-weight:900;color:var(--dark)}
+    .content{display:grid;grid-template-columns:38% 62%;min-height:0;border-top:1px solid #d8d8d8}
+    .directions{padding:30px 34px;border-right:1px solid #d3d3d3;overflow:auto}
+    .directions h1{font-size:24px;margin:0 0 16px}
+    .directions p{font-size:17px;line-height:1.55;margin:0 0 14px}
+    .note{border:1px solid #bfd2cf;background:#f1f8f7;padding:16px;margin-top:20px;font-size:16px;line-height:1.5}
+    .menu-screen{min-height:0;border-top:1px solid #d8d8d8;padding:46px 54px;overflow:auto}
+    .menu-screen h1{margin:0 0 10px;color:var(--dark);font-size:28px}
+    .menu-screen p{margin:0 0 28px;color:#4f5f61;font-size:17px;line-height:1.5}
+    .type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .test-groups{display:grid;gap:28px}
+    .test-group h2{margin:0 0 12px;color:var(--dark);font-size:22px}
+    .type-card{min-height:150px;border:1px solid #9fb9b6;border-radius:8px;background:#fbfdfd;padding:18px;text-align:left;cursor:pointer}
+    .type-card:hover:not(:disabled){border-color:var(--green);background:#f1f8f7}
+    .type-card:disabled{opacity:.55;cursor:default}
+    .type-card strong{display:block;margin-bottom:10px;color:var(--dark);font-size:20px}
+    .type-card span{display:block;color:#526466;font-size:15px;line-height:1.45}
+    .writing-task{display:grid;grid-template-columns:50% 50%;min-height:0;height:100%;border-top:1px solid #d8d8d8;overflow:hidden}
+    .writing-task.stacked{grid-template-columns:1fr;grid-template-rows:minmax(250px,38%) minmax(300px,62%);min-height:0;overflow:hidden}
+    .email-prompt-pane{min-height:0;border-right:1px solid #d3d3d3;background:#fff;padding:34px 38px;overflow:auto}
+    .writing-task.stacked .email-prompt-pane{border-right:0;border-bottom:1px solid #d3d3d3;overflow:auto}
+    .writing-task.stacked .email-card{max-width:none}
+    .writing-task.stacked .typing-pane{min-height:0;padding-top:16px;overflow:hidden}
+    .writing-task.stacked .writing-box{min-height:0;overflow:auto}
+    .writing-task.stacked .email-prompt-pane{padding:18px 28px}
+    .writing-task.stacked h1{font-size:28px;margin-bottom:18px}
+    .writing-task.stacked .email-card{padding:20px 22px;font-size:18px;line-height:1.65}
+    .writing-task.stacked .email-card p{margin-bottom:16px}
+    .writing-task.stacked .email-card ul{margin:10px 0 0}
+    .writing-task.stacked .email-card li{margin:8px 0}
+    .writing-task.stacked .discussion-question{margin-top:18px;padding:18px 20px;font-size:18px;line-height:1.65}
+    .writing-task.stacked .student-posts{grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .writing-task.stacked .student-post{padding:14px 16px;font-size:16px;line-height:1.55}
+    .email-prompt-pane h1{margin:0 0 18px;color:var(--dark);font-size:28px}
+    .email-prompt-pane .task-label{display:inline-block;margin-bottom:18px;padding:5px 10px;border-radius:999px;background:#edf7f6;color:var(--green);font-size:14px;font-weight:900}
+    .email-card{border:1px solid #b9d4d1;background:#fbfdfd;border-radius:8px;padding:20px 22px;font-size:18px;line-height:1.65}
+    .email-card p{margin:0 0 16px}
+    .email-card ul{margin:10px 0 0;padding-left:22px}
+    .email-card li{margin:8px 0}
+    .typing-pane{min-height:0;height:100%;padding:28px 30px 18px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;overflow:hidden}
+    .typing-pane h1{margin:0;color:var(--dark);font-size:24px}
+    .typing-pane p{margin:8px 0 0;color:#526466;font-size:16px;line-height:1.5}
+    .email-meta{display:grid;gap:6px;margin-top:12px;font-size:17px}
+    .email-meta strong{color:var(--dark)}
+    .writing-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#526466;font-size:15px;font-weight:800}
+    .local-timer{font-size:18px;color:var(--dark);font-weight:900}
+    .word-count{padding:5px 10px;border:1px solid #bfd2cf;border-radius:999px;background:#edf7f6;color:var(--dark)}
+    .discussion-question{margin-top:18px;padding:18px 20px;border-left:5px solid var(--green);background:#f3f8f7;font-size:18px;line-height:1.65}
+    .student-posts{display:grid;gap:12px;margin-top:18px}
+    .student-post{border:1px solid #d2dfdd;border-radius:8px;background:#fff;padding:14px 16px;font-size:16px;line-height:1.55}
+    .student-post strong{display:block;margin-bottom:6px;color:var(--dark)}
+    .writing-box{width:100%;height:100%;min-height:0;resize:none;border:2px solid #8fa5a2;border-radius:4px;padding:18px;font:18px/1.65 Arial,"Malgun Gothic",sans-serif;color:var(--text);outline:none;overflow:auto}
+    .writing-box:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(10,111,104,.12)}
+    .task{display:grid;grid-template-rows:auto auto auto 1fr auto;min-height:0;padding:28px 30px 18px}
+    .prompt-line{margin-bottom:22px}
+    .question-row{display:flex;gap:18px;align-items:flex-start;font-size:20px;font-weight:900;line-height:1.35}
+    .question-num{min-width:30px;text-align:right}
+    .sentence-frame{margin:34px 0 26px 58px;font-size:20px;font-weight:500;letter-spacing:1px;line-height:1.5}
+    .slash-list{margin-left:58px;font-size:18px;font-weight:500;line-height:1.5}
+    .answer-box{min-height:132px;border:2px solid #8fa5a2;background:#fbfdfd;padding:28px 16px;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-end;gap:16px 12px;font-size:20px;line-height:1.8}
+    .fixed-word{min-height:42px;display:inline-flex;align-items:flex-end;font-weight:500}
+    .slot{min-width:118px;min-height:42px;border-bottom:3px solid #2d3333;display:inline-flex;align-items:flex-end;justify-content:center;padding:0 4px 5px}
+    .slot.empty:after{content:"";display:block;width:100%;height:20px}
+    .word-bank{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+    .chip{min-height:42px;border:1px solid #7e918e;border-radius:3px;background:linear-gradient(#fff,#e9eeee);padding:0 16px;font-size:18px;font-weight:800;cursor:pointer}
+    .chip:hover{border-color:var(--green);background:#eef8f7}
+    .chip.used{opacity:.35;cursor:default}
+    .answer-box .chip{width:100%;min-height:38px;background:#fff;border-color:#687a78;padding:0 8px}
+    .feedback{min-height:32px;margin-top:18px;font-size:18px;font-weight:900}
+    .feedback.good{color:var(--good)}
+    .feedback.bad{color:var(--bad)}
+    .bottom{height:68px;border-top:1px solid #cfd7d5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 24px}
+    .left-buttons{display:flex;gap:10px}
+    .btn{height:40px;min-width:98px;border:1px solid #8ca09d;background:linear-gradient(#fff,#e8eeee);border-radius:3px;font-weight:900}
+    .btn.primary{background:linear-gradient(#168b84,#0a6f68);border-color:#07554f;color:#fff}
+    .btn:disabled{opacity:.45}
+    .review{min-height:0;max-height:calc(100vh - 216px);padding:34px;overflow-y:auto}
+    .review h1{margin:0 0 18px;color:var(--dark)}
+    .finish-screen{min-height:0;border-top:1px solid #d8d8d8;display:grid;place-items:center;text-align:center;padding:40px}
+    .finish-screen h1{margin:0 0 12px;color:var(--dark);font-size:40px}
+    .finish-screen p{margin:0;color:#526466;font-size:18px}
+    .scorebox{display:flex;justify-content:space-between;gap:20px;border:1px solid #b9d4d1;background:#edf7f6;padding:18px 20px;border-radius:8px;margin-bottom:18px}
+    .answer-list{display:grid;gap:8px}
+    .answer-item{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+    .answer-item.ok{border-color:#9dccaa;background:#f2fbf4}
+    .answer-item.bad{border-color:#e0a7a0;background:#fff5f3}
+    .answer-q{height:32px;display:grid;place-items:center;border-radius:6px;background:#f1f5f4;font-weight:900;color:#1d3f3c}
+    .answer-item.ok .answer-q{background:#dff2e4;color:var(--good)}
+    .answer-item.bad .answer-q{background:#f7ddd9;color:var(--bad)}
+    .small{font-size:14px;color:#5d686a;margin-top:4px}
+    .hidden{display:none}
+    body.menu-mode #topBackBtn,
+    body.menu-mode #menuBtn,
+    body.menu-mode .timer-row{display:none}
+    body.menu-mode .panel{grid-template-rows:minmax(0,1fr) auto}
+    @media(max-width:820px){body{height:auto;overflow:auto}.content,.writing-task{grid-template-columns:1fr}.directions,.email-prompt-pane{border-right:0;border-bottom:1px solid #d3d3d3}.top{justify-content:center}.subbar{padding:0 18px}.type-grid{grid-template-columns:1fr}.menu-screen{padding:28px 18px}.writing-box{min-height:320px}}
+  </style>
+</head>
+<body class="menu-mode">
+  <header class="top">
+    <div class="top-brand">동성로YBM 스마트토플 김은지 - Practice Test 1-5</div>
+    <div class="top-actions">
+      <button class="tool" type="button" id="topBackBtn">Back</button>
+      <button class="tool" type="button" id="menuBtn">Menu</button>
+      <button class="next" type="button" id="topNextBtn">Start <span class="chev">&gt;</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="subbar"><span>Writing</span><span class="sep"></span><span id="progress">Writing Menu</span></div>
+    <section class="panel">
+      <div class="timer-row" id="timer">Select a type</div>
+      <div class="menu-screen" id="menuArea">
+        <h1>Writing Practice</h1>
+        <p>Choose a test, then select a writing task.</p>
+        <div class="test-groups">
+          <section class="test-group">
+            <h2>TEST 1</h2>
+            <div class="type-grid">
+              <button class="type-card" type="button" id="typeOneTestSixBtn">
+                <strong>TASK 1</strong>
+                <span>Sentence Arrangement<br>10 questions.</span>
+              </button>
+              <button class="type-card" type="button" id="taskTwoTestSixBtn">
+                <strong>TASK 2</strong>
+                <span>Write an Email<br>1 question.</span>
+              </button>
+              <button class="type-card" type="button" id="taskThreeTestSixBtn">
+                <strong>TASK 3</strong>
+                <span>Academic Discussion<br>1 question.</span>
+              </button>
+            </div>
+          </section>
+          <section class="test-group">
+            <h2>TEST 2</h2>
+            <div class="type-grid">
+              <button class="type-card" type="button" id="typeOneTestSevenBtn">
+                <strong>TASK 1</strong>
+                <span>Sentence Arrangement<br>10 questions.</span>
+              </button>
+              <button class="type-card" type="button" id="taskTwoTestSevenBtn">
+                <strong>TASK 2</strong>
+                <span>Write an Email<br>1 question.</span>
+              </button>
+              <button class="type-card" type="button" id="taskThreeTestSevenBtn">
+                <strong>TASK 3</strong>
+                <span>Academic Discussion<br>1 question.</span>
+              </button>
+            </div>
+          </section>
+          <section class="test-group">
+            <h2>TEST 3</h2>
+            <div class="type-grid">
+              <button class="type-card" type="button" id="typeOneTestThreeBtn">
+                <strong>TASK 1</strong>
+                <span>Sentence Arrangement<br>10 questions.</span>
+              </button>
+              <button class="type-card" type="button" id="taskTwoTestThreeBtn">
+                <strong>TASK 2</strong>
+                <span>Write an Email<br>1 question.</span>
+              </button>
+              <button class="type-card" type="button" id="taskThreeTestThreeBtn">
+                <strong>TASK 3</strong>
+                <span>Academic Discussion<br>1 question.</span>
+              </button>
+            </div>
+          </section>
+          <section class="test-group">
+            <h2>TEST 4</h2>
+            <div class="type-grid">
+              <button class="type-card" type="button" id="typeOneTestFourBtn">
+                <strong>TASK 1</strong>
+                <span>Sentence Arrangement<br>10 questions.</span>
+              </button>
+              <button class="type-card" type="button" id="taskTwoTestFourBtn">
+                <strong>TASK 2</strong>
+                <span>Write an Email<br>1 question.</span>
+              </button>
+              <button class="type-card" type="button" id="taskThreeTestFourBtn">
+                <strong>TASK 3</strong>
+                <span>Academic Discussion<br>1 question.</span>
+              </button>
+            </div>
+          </section>
+          <section class="test-group">
+            <h2>TEST 5</h2>
+            <div class="type-grid">
+              <button class="type-card" type="button" id="typeOneTestFiveBtn">
+                <strong>TASK 1</strong>
+                <span>Sentence Arrangement<br>10 questions.</span>
+              </button>
+              <button class="type-card" type="button" id="taskTwoTestFiveBtn">
+                <strong>TASK 2</strong>
+                <span>Write an Email<br>1 question.</span>
+              </button>
+              <button class="type-card" type="button" id="taskThreeTestFiveBtn">
+                <strong>TASK 3</strong>
+                <span>Academic Discussion<br>1 question.</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="content hidden" id="workArea">
+        <article class="directions">
+          <h1>Build a Sentence</h1>
+          <p>Arrange the words and phrases to make a complete and grammatical sentence.</p>
+          <p>One option will not be used. Click a word to add it to your answer. Click a word in your answer to remove it.</p>
+          <div class="note">You may move to the next or previous question while time remains.</div>
+        </article>
+        <section class="task">
+          <div class="prompt-line" id="promptLine">Arrange the sentence.</div>
+          <div class="answer-box" id="answerBox" aria-label="Your sentence"></div>
+          <div class="word-bank" id="wordBank"></div>
+          <div class="feedback" id="feedback"></div>
+        </section>
+      </div>
+      <div class="writing-task hidden" id="taskTwoArea">
+        <section class="email-prompt-pane">
+          <span class="task-label">TASK 2</span>
+          <h1>Write an email</h1>
+          <div class="email-card" id="taskTwoPromptCard">
+            <p>You will read some information and use the information to write an email. You will have 7 minutes to write the email.</p>
+            <p>Your friend, Alex, has been feeling overwhelmed with university assignments. You have noticed that he is struggling to keep up with his workload and is not taking proper care of his health. You want to offer some helpful advice.</p>
+            <p>Write an email to Alex. In your email, do the following.</p>
+            <ul>
+              <li>Describe to Alex what you have recently noticed about him.</li>
+              <li>Explain why it is important to maintain good health.</li>
+              <li>Suggest some specific strategies Alex can use to manage his stress and workload.</li>
+            </ul>
+            <p>Write as much as you can and in complete sentences.</p>
+          </div>
+        </section>
+        <section class="typing-pane">
+          <div>
+            <h1>Write an Email</h1>
+            <p>Read the prompt on the left. Type your email response in the box below.</p>
+            <div class="email-meta">
+              <div><strong>To:</strong> <span id="taskTwoTo">Alex</span></div>
+              <div><strong>Subject:</strong> <span id="taskTwoSubject">Managing stress and workload</span></div>
+            </div>
+            <div class="writing-tools">
+              <span class="local-timer" id="taskTwoLocalTimer">7:00</span>
+              <span class="word-count" id="taskTwoCount">0 words</span>
+            </div>
+          </div>
+          <textarea class="writing-box" id="taskTwoAnswer" spellcheck="true"></textarea>
+        </section>
+      </div>
+      <div class="writing-task stacked hidden" id="taskThreeArea">
+        <section class="email-prompt-pane">
+          <span class="task-label">TASK 3</span>
+          <h1>Write for an Academic Discussion</h1>
+          <div class="email-card" id="taskThreePromptCard">
+            <p>A professor has posted a question about a topic and students have responded with their thoughts and ideas. Make a contribution to the discussion.</p>
+            <p>You will have 10 minutes to write.</p>
+            <p>Your professor is teaching a class on sociology. Write a post responding to the professor's question.</p>
+            <p>In your response, you should do the following.</p>
+            <ul>
+              <li>Express and support your opinion.</li>
+              <li>Make a contribution to the discussion in your own words.</li>
+            </ul>
+            <p>An effective response will contain at least 100 words.</p>
+            <div class="discussion-question">
+              <strong>Dr. Diaz</strong><br><br>
+              We often discuss the influence of social media on modern society. Social media platforms can connect people globally and promote the exchange of ideas. However, they can also lead to misinformation and negatively impact mental health. Do you think social media has a more positive or negative impact on society? Why?
+            </div>
+            <div class="student-posts">
+              <div class="student-post">
+                <strong>Kelly</strong>
+                I believe social media has a positive impact on society. It keeps people connected with friends and family, share experiences, and access information quickly. Social media can also be a powerful tool for raising awareness about important issues.
+              </div>
+              <div class="student-post">
+                <strong>Paul</strong>
+                In my opinion, social media has a negative impact on society. It can spread misinformation quickly and contribute to mental health problems like anxiety and depression. People often compare themselves to others on social media, which can lead to feelings of inadequacy.
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="typing-pane">
+          <div>
+            <h1>Academic Discussion</h1>
+            <p>Write your post in response to the professor's question.</p>
+            <div class="writing-tools">
+              <span class="word-count" id="taskThreeCount">0 words</span>
+            </div>
+          </div>
+          <textarea class="writing-box" id="taskThreeAnswer" spellcheck="true"></textarea>
+        </section>
+      </div>
+      <div class="review hidden" id="reviewArea">
+        <h1>&#45813;&#54869;&#51064;</h1>
+        <div class="scorebox">
+          <div><strong>Writing TASK 1</strong><br>Sentence Arrangement</div>
+          <div id="scoreText">0 / 10</div>
+        </div>
+        <div class="answer-list" id="answerList"></div>
+      </div>
+      <div class="finish-screen hidden" id="finishArea">
+        <div>
+          <h1>Task Complete.</h1>
+          <p>Return to the menu to choose another writing task.</p>
+        </div>
+      </div>
+      <div class="bottom hidden" id="bottomBar">
+        <div class="left-buttons">
+          <button class="btn" type="button" id="clearBtn">Clear</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const questions=[
+      {
+            "context": "Are you going to the concert tonight?",
+            "frame": "_____ _____ _____ _____ _____ _____ _____ music.",
+            "words": [
+                  "do",
+                  "kind",
+                  "of",
+                  "that",
+                  "not",
+                  "like",
+                  "I"
+            ],
+            "answer": [
+                  "I",
+                  "do",
+                  "not",
+                  "like",
+                  "that",
+                  "kind",
+                  "of"
+            ],
+            "fullAnswer": "I do not like that kind of music."
+      },
+      {
+            "context": "Did you enjoy the book I lent you?",
+            "frame": "I did not _____ _____ _____ _____.",
+            "words": [
+                  "find",
+                  "to be",
+                  "was",
+                  "very engaging",
+                  "the story"
+            ],
+            "answer": [
+                  "find",
+                  "the story",
+                  "to be",
+                  "very engaging"
+            ],
+            "fullAnswer": "I did not find the story to be very engaging."
+      },
+      {
+            "context": "The latest marketing campaign was a tremendous success!",
+            "frame": "_____ _____ _____ _____ _____ _____ can be.",
+            "words": [
+                  "realized",
+                  "I",
+                  "never",
+                  "too",
+                  "social media",
+                  "how",
+                  "effective"
+            ],
+            "answer": [
+                  "I",
+                  "never",
+                  "realized",
+                  "how",
+                  "effective",
+                  "social media"
+            ],
+            "fullAnswer": "I never realized how effective social media can be."
+      },
+      {
+            "context": "Why was Martha talking to the owner of the garden shop?",
+            "frame": "She wanted _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "planting",
+                  "some flowers",
+                  "start",
+                  "when",
+                  "to know",
+                  "to",
+                  "so"
+            ],
+            "answer": [
+                  "to know",
+                  "when",
+                  "to",
+                  "start",
+                  "planting",
+                  "some flowers"
+            ],
+            "fullAnswer": "She wanted to know when to start planting some flowers."
+      },
+      {
+            "context": "Evan said you have a question for me.",
+            "frame": "I'd like _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "to know",
+                  "where",
+                  "because",
+                  "the programming job",
+                  "you",
+                  "about",
+                  "found out"
+            ],
+            "answer": [
+                  "to know",
+                  "where",
+                  "you",
+                  "found out",
+                  "about",
+                  "the programming job"
+            ],
+            "fullAnswer": "I'd like to know where you found out about the programming job."
+      },
+      {
+            "context": "What did you think of the movie?",
+            "frame": "In _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "was",
+                  "very",
+                  "my opinion",
+                  "it",
+                  "not",
+                  "entertaining"
+            ],
+            "answer": [
+                  "my opinion",
+                  "it",
+                  "was",
+                  "not",
+                  "very",
+                  "entertaining"
+            ],
+            "fullAnswer": "In my opinion, it was not very entertaining."
+      },
+      {
+            "context": "Do you want to try the new recipe I found?",
+            "frame": "No, I _____ _____ _____ _____ _____.",
+            "words": [
+                  "at cooking",
+                  "am",
+                  "good",
+                  "not",
+                  "complex dishes"
+            ],
+            "answer": [
+                  "am",
+                  "not",
+                  "good",
+                  "at cooking",
+                  "complex dishes"
+            ],
+            "fullAnswer": "No, I am not good at cooking complex dishes."
+      },
+      {
+            "context": "Have you finished reading the novel?",
+            "frame": "_____ _____ _____ _____ yet.",
+            "words": [
+                  "reached",
+                  "I",
+                  "the last chapter",
+                  "already",
+                  "haven't"
+            ],
+            "answer": [
+                  "I",
+                  "haven't",
+                  "reached",
+                  "the last chapter"
+            ],
+            "fullAnswer": "I haven't reached the last chapter yet."
+      },
+      {
+            "context": "Will you attend the seminar tomorrow?",
+            "frame": "I _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "have",
+                  "topic",
+                  "interest",
+                  "in",
+                  "that",
+                  "no",
+                  "not"
+            ],
+            "answer": [
+                  "have",
+                  "no",
+                  "interest",
+                  "in",
+                  "that",
+                  "topic"
+            ],
+            "fullAnswer": "I have no interest in that topic."
+      },
+      {
+            "context": "Did you buy the groceries I asked for?",
+            "frame": "The store _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "not",
+                  "did",
+                  "have",
+                  "everything",
+                  "on",
+                  "none",
+                  "the list"
+            ],
+            "answer": [
+                  "did",
+                  "not",
+                  "have",
+                  "everything",
+                  "on",
+                  "the list"
+            ],
+            "fullAnswer": "The store did not have everything on the list."
+      },
+      {
+            "context": "What did Andre ask you at the party?",
+            "frame": "_____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "wanted",
+                  "does",
+                  "he",
+                  "ended",
+                  "when",
+                  "to know",
+                  "it"
+            ],
+            "answer": [
+                  "he",
+                  "wanted",
+                  "to know",
+                  "when",
+                  "it",
+                  "ended"
+            ],
+            "fullAnswer": "He wanted to know when it ended."
+      },
+      {
+            "context": "Why was the meeting rescheduled?",
+            "frame": "_____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "was moved",
+                  "to",
+                  "it",
+                  "a time",
+                  "when",
+                  "everyone",
+                  "could attend"
+            ],
+            "answer": [
+                  "it",
+                  "was moved",
+                  "to",
+                  "a time",
+                  "when",
+                  "everyone",
+                  "could attend"
+            ],
+            "fullAnswer": "It was moved to a time when everyone could attend."
+      },
+      {
+            "context": "I just spoke with the boss about applying for the open position.",
+            "frame": "I am _____ _____ _____ _____ _____.",
+            "words": [
+                  "curious",
+                  "if",
+                  "mentioned",
+                  "any specific requirements",
+                  "because",
+                  "he"
+            ],
+            "answer": [
+                  "curious",
+                  "if",
+                  "he",
+                  "mentioned",
+                  "any specific requirements"
+            ],
+            "fullAnswer": "I am curious if he mentioned any specific requirements."
+      },
+      {
+            "context": "Why are you asking about the new restaurant?",
+            "frame": "My _____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "is wondering",
+                  "it",
+                  "when",
+                  "is going",
+                  "to open",
+                  "she",
+                  "friend",
+                  "Jenna"
+            ],
+            "answer": [
+                  "friend",
+                  "Jenna",
+                  "is wondering",
+                  "when",
+                  "it",
+                  "is going",
+                  "to open"
+            ],
+            "fullAnswer": "My friend Jenna is wondering when it is going to open."
+      },
+      {
+            "context": "Do you know anyone who can give me directions to the Big Tree Bistro?",
+            "frame": "_____ _____ Sally _____ _____ _____ _____.",
+            "words": [
+                  "there",
+                  "to get",
+                  "how",
+                  "think",
+                  "I",
+                  "where",
+                  "knows"
+            ],
+            "answer": [
+                  "I",
+                  "think",
+                  "knows",
+                  "how",
+                  "to get",
+                  "there"
+            ],
+            "fullAnswer": "I think Sally knows how to get there."
+      },
+      {
+            "context": "What are your plans for the summer?",
+            "frame": "_____ _____ _____ _____ _____ _____ _____ yet.",
+            "words": [
+                  "I",
+                  "don't",
+                  "I'm",
+                  "where",
+                  "to do",
+                  "going",
+                  "know",
+                  "what"
+            ],
+            "answer": [
+                  "I",
+                  "don't",
+                  "know",
+                  "what",
+                  "I'm",
+                  "going",
+                  "to do"
+            ],
+            "fullAnswer": "I don't know what I'm going to do yet."
+      },
+      {
+            "context": "What did Ruby ask about the new software?",
+            "frame": "She wanted _____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "help",
+                  "however",
+                  "if",
+                  "it",
+                  "to know",
+                  "with",
+                  "need",
+                  "you"
+            ],
+            "answer": [
+                  "to know",
+                  "if",
+                  "you",
+                  "need",
+                  "help",
+                  "with",
+                  "it"
+            ],
+            "fullAnswer": "She wanted to know if you need help with it."
+      },
+      {
+            "context": "Why did Gustavo call you this morning?",
+            "frame": "He wanted _____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "where",
+                  "a leak",
+                  "could find",
+                  "he",
+                  "to know",
+                  "a plumber",
+                  "to fix",
+                  "is"
+            ],
+            "answer": [
+                  "to know",
+                  "where",
+                  "he",
+                  "could find",
+                  "a plumber",
+                  "to fix",
+                  "a leak"
+            ],
+            "fullAnswer": "He wanted to know where he could find a plumber to fix a leak."
+      },
+      {
+            "context": "I heard that the supervisor was looking for you.",
+            "frame": "She _____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "we",
+                  "wanted",
+                  "to finish",
+                  "finished",
+                  "to know",
+                  "when",
+                  "the project",
+                  "expect"
+            ],
+            "answer": [
+                  "wanted",
+                  "to know",
+                  "when",
+                  "we",
+                  "expect",
+                  "to finish",
+                  "the project"
+            ],
+            "fullAnswer": "She wanted to know when we expect to finish the project."
+      },
+      {
+            "context": "Julio said you had a question about the research paper.",
+            "frame": "I'm hoping _____ _____ _____ _____ _____ I might _____ _____.",
+            "words": [
+                  "me",
+                  "you",
+                  "can",
+                  "tell",
+                  "where",
+                  "some reliable sources",
+                  "find"
+            ],
+            "answer": [
+                  "you",
+                  "can",
+                  "tell",
+                  "me",
+                  "where",
+                  "find",
+                  "some reliable sources"
+            ],
+            "fullAnswer": "I'm hoping you can tell me where I might find some reliable sources."
+      },
+      {
+            "context": "Why didn't you join us for dinner yesterday?",
+            "frame": "I _____ _____ _____ _____.",
+            "words": [
+                  "to prepare",
+                  "the exam",
+                  "needed",
+                  "for",
+                  "prepare"
+            ],
+            "answer": [
+                  "needed",
+                  "to prepare",
+                  "for",
+                  "the exam"
+            ],
+            "fullAnswer": "I needed to prepare for the exam."
+      },
+      {
+            "context": "Did you sign up for the workshop?",
+            "frame": "Not yet. _____ _____ _____ _____ _____ _____ tomorrow.",
+            "words": [
+                  "do",
+                  "planning",
+                  "I",
+                  "to",
+                  "it",
+                  "am"
+            ],
+            "answer": [
+                  "I",
+                  "am",
+                  "planning",
+                  "to",
+                  "do",
+                  "it"
+            ],
+            "fullAnswer": "Not yet. I am planning to do it tomorrow."
+      },
+      {
+            "context": "Where did you buy those shoes?",
+            "frame": "_____ _____ the library _____ _____ _____.",
+            "words": [
+                  "next to",
+                  "many kinds of",
+                  "the shop",
+                  "carries",
+                  "sneakers"
+            ],
+            "answer": [
+                  "the shop",
+                  "next to",
+                  "carries",
+                  "many kinds of",
+                  "sneakers"
+            ],
+            "fullAnswer": "The shop next to the library carries many kinds of sneakers."
+      },
+      {
+            "context": "I have a class presentation tomorrow.",
+            "frame": "_____ _____ _____ _____ _____ _____ _____?",
+            "words": [
+                  "your topic",
+                  "tell",
+                  "is",
+                  "you",
+                  "can",
+                  "what",
+                  "me"
+            ],
+            "answer": [
+                  "can",
+                  "you",
+                  "tell",
+                  "me",
+                  "what",
+                  "your topic",
+                  "is"
+            ],
+            "fullAnswer": "Can you tell me what your topic is?"
+      },
+      {
+            "context": "What did the customer want?",
+            "frame": "She _____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "exchange",
+                  "she",
+                  "was",
+                  "could",
+                  "curious",
+                  "whether",
+                  "an item",
+                  "exchanging"
+            ],
+            "answer": [
+                  "was",
+                  "curious",
+                  "whether",
+                  "she",
+                  "could",
+                  "exchange",
+                  "an item"
+            ],
+            "fullAnswer": "She was curious whether she could exchange an item."
+      },
+      {
+            "context": "Our boss spoke with us about the company's hiring plan.",
+            "frame": "I _____ _____ _____ _____ _____ _____ too.",
+            "words": [
+                  "our department",
+                  "if",
+                  "workers",
+                  "wonder",
+                  "is",
+                  "recruiting"
+            ],
+            "answer": [
+                  "wonder",
+                  "if",
+                  "our department",
+                  "is",
+                  "recruiting",
+                  "workers"
+            ],
+            "fullAnswer": "I wonder if our department is recruiting workers too."
+      },
+      {
+            "context": "Did you get a lot out of the seminar?",
+            "frame": "_____ _____ _____ _____ _____ _____ my project.",
+            "words": [
+                  "the discussion",
+                  "for",
+                  "I",
+                  "helpful",
+                  "very",
+                  "found",
+                  "did"
+            ],
+            "answer": [
+                  "I",
+                  "found",
+                  "the discussion",
+                  "very",
+                  "helpful",
+                  "for"
+            ],
+            "fullAnswer": "I found the discussion very helpful for my project."
+      },
+      {
+            "context": "What did Mike ask you about the school festival?",
+            "frame": "He _____ _____ _____ _____ _____ _____ of performers.",
+            "words": [
+                  "the list",
+                  "to know",
+                  "was",
+                  "who",
+                  "on",
+                  "be",
+                  "wanted"
+            ],
+            "answer": [
+                  "wanted",
+                  "to know",
+                  "who",
+                  "was",
+                  "on",
+                  "the list"
+            ],
+            "fullAnswer": "He wanted to know who was on the list of performers."
+      },
+      {
+            "context": "Have you finished reading that mystery novel?",
+            "frame": "No, but _____ _____ already _____ _____ _____ _____.",
+            "words": [
+                  "did",
+                  "have",
+                  "the novel",
+                  "guessed",
+                  "I",
+                  "of",
+                  "the ending"
+            ],
+            "answer": [
+                  "I",
+                  "have",
+                  "guessed",
+                  "the ending",
+                  "of",
+                  "the novel"
+            ],
+            "fullAnswer": "No, but I have already guessed the ending of the novel."
+      },
+      {
+            "context": "Did Noel say anything about the report you're working on?",
+            "frame": "_____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "asked",
+                  "be",
+                  "it",
+                  "when",
+                  "would",
+                  "he",
+                  "finished"
+            ],
+            "answer": [
+                  "he",
+                  "asked",
+                  "when",
+                  "it",
+                  "would",
+                  "be",
+                  "finished"
+            ],
+            "fullAnswer": "He asked when it would be finished."
+      },
+      {
+            "context": "The professor's instructions on the assignment were a bit unclear.",
+            "frame": "I _____ _____ _____ _____ _____ _____ _____ either.",
+            "words": [
+                  "couldn't",
+                  "she",
+                  "us",
+                  "what",
+                  "figure out",
+                  "expected",
+                  "to do",
+                  "how"
+            ],
+            "answer": [
+                  "couldn't",
+                  "figure out",
+                  "what",
+                  "she",
+                  "expected",
+                  "us",
+                  "to do"
+            ],
+            "fullAnswer": "I couldn't figure out what she expected us to do either."
+      },
+      {
+            "context": "Have you arranged the flights for our trip?",
+            "frame": "No, _____ _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "not",
+                  "be",
+                  "them",
+                  "able",
+                  "I",
+                  "been",
+                  "to book",
+                  "have"
+            ],
+            "answer": [
+                  "I",
+                  "have",
+                  "not",
+                  "been",
+                  "able",
+                  "to book",
+                  "them"
+            ],
+            "fullAnswer": "No, I have not been able to book them."
+      },
+      {
+            "context": "Kelly is not coming to the training session today.",
+            "frame": "Can you _____ _____ _____ _____ _____ _____ _____?",
+            "words": [
+                  "it",
+                  "me",
+                  "why",
+                  "make",
+                  "she",
+                  "can't",
+                  "tell",
+                  "making"
+            ],
+            "answer": [
+                  "tell",
+                  "me",
+                  "why",
+                  "she",
+                  "can't",
+                  "make",
+                  "it"
+            ],
+            "fullAnswer": "Can you tell me why she can't make it?"
+      },
+      {
+            "context": "Are you going to the orientation for new students?",
+            "frame": "Do you _____ _____ _____ _____ _____?",
+            "words": [
+                  "time",
+                  "where",
+                  "know",
+                  "it",
+                  "starts",
+                  "what"
+            ],
+            "answer": [
+                  "know",
+                  "what",
+                  "time",
+                  "it",
+                  "starts"
+            ],
+            "fullAnswer": "Do you know what time it starts?"
+      },
+      {
+            "context": "Did you try the recipe I sent you?",
+            "frame": "_____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "some",
+                  "trouble",
+                  "did",
+                  "had",
+                  "finding",
+                  "I",
+                  "the ingredients"
+            ],
+            "answer": [
+                  "I",
+                  "had",
+                  "some",
+                  "trouble",
+                  "finding",
+                  "the ingredients"
+            ],
+            "fullAnswer": "I had some trouble finding the ingredients."
+      },
+      {
+            "context": "What did the manager want to know?",
+            "frame": "_____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "were",
+                  "the new staff members",
+                  "wondered",
+                  "do",
+                  "how",
+                  "doing",
+                  "he"
+            ],
+            "answer": [
+                  "he",
+                  "wondered",
+                  "how",
+                  "the new staff members",
+                  "were",
+                  "doing"
+            ],
+            "fullAnswer": "He wondered how the new staff members were doing."
+      },
+      {
+            "context": "We're planning to go to the band's concert this weekend.",
+            "frame": "Can you _____ _____ _____ _____ _____ still _____?",
+            "words": [
+                  "me",
+                  "if",
+                  "are",
+                  "available",
+                  "is",
+                  "tickets",
+                  "tell"
+            ],
+            "answer": [
+                  "tell",
+                  "me",
+                  "if",
+                  "tickets",
+                  "are",
+                  "available"
+            ],
+            "fullAnswer": "Can you tell me if tickets are still available?"
+      },
+      {
+            "context": "Did I see you speaking to Eric earlier?",
+            "frame": "He _____ _____ _____ _____ _____ _____ _____ Friday.",
+            "words": [
+                  "the school festival",
+                  "if",
+                  "would like",
+                  "asked",
+                  "I",
+                  "to go",
+                  "to"
+            ],
+            "answer": [
+                  "asked",
+                  "if",
+                  "I",
+                  "would like",
+                  "to go",
+                  "to",
+                  "the school festival"
+            ],
+            "fullAnswer": "He asked if I would like to go to the school festival Friday."
+      },
+      {
+            "context": "Why didn't you join us for the meeting this morning?",
+            "frame": "_____ _____ _____ for work _____ _____ _____.",
+            "words": [
+                  "late",
+                  "I",
+                  "headache",
+                  "a bad",
+                  "was",
+                  "due to"
+            ],
+            "answer": [
+                  "I",
+                  "was",
+                  "late",
+                  "due to",
+                  "a bad",
+                  "headache"
+            ],
+            "fullAnswer": "I was late for work due to a bad headache."
+      },
+      {
+            "context": "I have a doctor's appointment tomorrow.",
+            "frame": "_____ _____ _____ _____ _____ _____?",
+            "words": [
+                  "hurts",
+                  "where",
+                  "I",
+                  "hurting",
+                  "may",
+                  "it",
+                  "ask"
+            ],
+            "answer": [
+                  "may",
+                  "I",
+                  "ask",
+                  "where",
+                  "it",
+                  "hurts"
+            ],
+            "fullAnswer": "May I ask where it hurts?"
+      },
+      {
+            "context": "The workshop photos were posted on the company's internal site.",
+            "frame": "Really? _____ _____ _____ _____ _____ _____ already.",
+            "words": [
+                  "didn't",
+                  "I",
+                  "they",
+                  "were",
+                  "know",
+                  "uploaded",
+                  "was"
+            ],
+            "answer": [
+                  "I",
+                  "didn't",
+                  "know",
+                  "they",
+                  "were",
+                  "uploaded"
+            ],
+            "fullAnswer": "Really? I didn't know they were uploaded already."
+      },
+      {
+            "context": "Who catered last year's holiday party for the company?",
+            "frame": "_____ _____ John _____ _____ _____ _____ _____.",
+            "words": [
+                  "might remember",
+                  "I",
+                  "service",
+                  "hired",
+                  "which",
+                  "think",
+                  "we"
+            ],
+            "answer": [
+                  "I",
+                  "think",
+                  "might remember",
+                  "which",
+                  "service",
+                  "we",
+                  "hired"
+            ],
+            "fullAnswer": "I think John might remember which service we hired."
+      },
+      {
+            "context": "Did you have a good time on your trip?",
+            "frame": "The botanical garden _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "was",
+                  "it",
+                  "relaxing",
+                  "visited",
+                  "very",
+                  "that",
+                  "we"
+            ],
+            "answer": [
+                  "that",
+                  "we",
+                  "visited",
+                  "was",
+                  "very",
+                  "relaxing"
+            ],
+            "fullAnswer": "The botanical garden that we visited was very relaxing."
+      },
+      {
+            "context": "I signed up for a language class this semester.",
+            "frame": "I would _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "know",
+                  "what language",
+                  "are",
+                  "you",
+                  "to know",
+                  "taking up",
+                  "love"
+            ],
+            "answer": [
+                  "love",
+                  "to know",
+                  "what language",
+                  "you",
+                  "are",
+                  "taking up"
+            ],
+            "fullAnswer": "I would love to know what language you are taking up."
+      },
+      {
+            "context": "What did the therapist say about your shoulder pain?",
+            "frame": "_____ _____ _____ _____ that _____ _____ _____ at home.",
+            "words": [
+                  "can",
+                  "showed",
+                  "some exercises",
+                  "I",
+                  "me",
+                  "do",
+                  "she"
+            ],
+            "answer": [
+                  "she",
+                  "showed",
+                  "me",
+                  "some exercises",
+                  "I",
+                  "can",
+                  "do"
+            ],
+            "fullAnswer": "She showed me some exercises that I can do at home."
+      },
+      {
+            "context": "Where did you get your camera?",
+            "frame": "_____ _____ _____ secondhand _____ _____ _____ _____.",
+            "words": [
+                  "bought",
+                  "from",
+                  "store",
+                  "I",
+                  "an",
+                  "online",
+                  "it"
+            ],
+            "answer": [
+                  "I",
+                  "bought",
+                  "it",
+                  "from",
+                  "an",
+                  "online",
+                  "store"
+            ],
+            "fullAnswer": "I bought it secondhand from an online store."
+      },
+      {
+            "context": "I'm thinking of moving into a new apartment.",
+            "frame": "It's about _____ _____ _____ _____ _____.",
+            "words": [
+                  "got",
+                  "that neighborhood",
+                  "time",
+                  "you",
+                  "out of"
+            ],
+            "answer": [
+                  "time",
+                  "you",
+                  "got",
+                  "out of",
+                  "that neighborhood"
+            ],
+            "fullAnswer": "It's about time you got out of that neighborhood."
+      },
+      {
+            "context": "What did your boss think of your idea?",
+            "frame": "She _____ _____ _____ _____ _____ _____.",
+            "words": [
+                  "me",
+                  "a formal proposal",
+                  "to",
+                  "writing",
+                  "for management",
+                  "write",
+                  "wants"
+            ],
+            "answer": [
+                  "wants",
+                  "me",
+                  "to",
+                  "write",
+                  "a formal proposal",
+                  "for management"
+            ],
+            "fullAnswer": "She wants me to write a formal proposal for management."
+      },
+      {
+            "context": "I'm considering changing my major to something else.",
+            "frame": "_____ _____ _____ _____ _____ _____ for changing majors?",
+            "words": [
+                  "are",
+                  "know",
+                  "you",
+                  "the requirements",
+                  "do",
+                  "what",
+                  "is"
+            ],
+            "answer": [
+                  "do",
+                  "you",
+                  "know",
+                  "what",
+                  "the requirements",
+                  "are"
+            ],
+            "fullAnswer": "Do you know what the requirements are for changing majors?"
+      },
+      {
+            "context": "This pizza you brought home tastes delicious.",
+            "frame": "I _____ _____ _____ _____ _____ _____ down the street.",
+            "words": [
+                  "from",
+                  "it",
+                  "got",
+                  "that",
+                  "a new place",
+                  "just opened"
+            ],
+            "answer": [
+                  "got",
+                  "it",
+                  "from",
+                  "a new place",
+                  "that",
+                  "just opened"
+            ],
+            "fullAnswer": "I got it from a new place that just opened down the street."
+      }
+];
+    const taskTwoQuestions=[
+      {
+            "to": "Alex",
+            "subject": "Group Project Participation",
+            "situation": "You have been working on a group project with several classmates for a course. One of your group members, Alex, has not been participating actively and has missed several assignments. You want to address this issue and find a solution.",
+            "instruction": "Write an email to Alex. In your email, do the following.",
+            "bullets": [
+                  "Describe the current progress of the group project.",
+                  "Explain how his lack of participation is affecting the group.",
+                  "Suggest ways he can contribute to the project moving forward."
+            ]
+      },
+      {
+            "to": "Maria",
+            "subject": "Recommendations for Upcoming Business Trip",
+            "situation": "You are planning a business trip to another city. Your colleague, Maria, recently traveled to the same city for work. You want to ask her recommendations for places to eat and things to do during your free time.",
+            "instruction": "Write an email to Maria. In your email, do the following.",
+            "bullets": [
+                  "Explain why you are traveling to the city.",
+                  "Ask for her recommendations about restaurants and activities.",
+                  "Mention what you'd most like to do and what you'd like to avoid."
+            ]
+      },
+      {
+            "to": "Ms. Peterson",
+            "subject": "International exchange program inquiry",
+            "situation": "You are interested in joining your university's international exchange program. You would like to get more information about the program, so you plan to contact the exchange program coordinator, Ms. Peterson, to ask for details.",
+            "instruction": "Write an email to Ms. Peterson. In your email, do the following:",
+            "bullets": [
+                  "Explain why you are interested in the exchange program.",
+                  "Request more details about the program.",
+                  "Thank Ms. Peterson for her assistance."
+            ]
+      },
+      {
+            "to": "Classmates",
+            "subject": "Invitation to join the Volunteer Club",
+            "situation": "You are a member of the university Volunteer Club. The club is looking for new members this semester, and you want to invite your classmates to join.",
+            "instruction": "Write an email to your classmates. In your email, do the following:",
+            "bullets": [
+                  "Explain the purpose of the Volunteer Club.",
+                  "Describe the main activities of the club.",
+                  "Provide the date, time, and location of the first meeting."
+            ]
+      },
+      {
+            "to": "Emma",
+            "subject": "Advice on dormitory life",
+            "situation": "Your friend, Emma, is considering moving into the university dormitory next semester. Since you have already lived in the dormitory for one year, she wants to hear your opinion about dormitory life.",
+            "instruction": "Write an email to Emma. In your email, do the following:",
+            "bullets": [
+                  "Share things you like about living in the dormitory.",
+                  "Describe some difficulties you face in the dormitory.",
+                  "Suggest tips for making dormitory life more comfortable."
+            ]
+      }
+];
+    const taskThreeQuestions=[
+      {
+            "professor": "Professor",
+            "course": "environmental science",
+            "question": "Art and media have the power to influence public opinion and behavior on environmental issues. For example, movies and social media can bring attention to climate change and inspire action with powerful words, images, and stories. However, some worry that art and media may oversimplify complex environmental issues or focus too much on negative aspects for dramatic effect. Do you think art and media are an appropriate way to increase public awareness of complex environmental issues? Why or why not?",
+            "students": [
+                  {
+                        "name": "Andrew",
+                        "text": "It's evident that commercial interests in media can slant the representation of issues like climate change, pushing certain agendas. This bias can mislead the public, overshadowing impartial scientific evidence."
+                  },
+                  {
+                        "name": "Claire",
+                        "text": "I believe innovative media campaigns and interactive artworks have a unique ability to connect with people on a personal level, driving home the urgency of environmental issues more than dry facts ever could. Such creative expressions can motivate individuals to take immediate action, showcasing practical ways to contribute to environmental sustainability."
+                  }
+            ]
+      },
+      {
+            "professor": "Professor",
+            "course": "labor studies",
+            "question": "More and more people can work remotely on portable electronic devices rather than in a dedicated office. These workers often have more flexibility regarding when and where they work, allowing them to become what are known as \"digital nomads\"--that is, workers who travel regularly and work from different locations, both inside and outside their own countries. Do you think digital nomadism is likely to continue increasing? Why or why not?",
+            "students": [
+                  {
+                        "name": "Claire",
+                        "text": "While digital nomadism does offer unparalleled freedom, it's important to note that it heavily relies on strong Internet connectivity. This requirement can significantly limit the destinations one can choose to work from, so digital nomadism probably won't increase globally as much as some people think."
+                  },
+                  {
+                        "name": "Andrew",
+                        "text": "While Claire makes a good point, Internet technologies and speed are always improving, so I think digital nomadism will continue to grow. Why work in a stuffy city office building just so you can afford to travel to someplace beautiful once or twice a year when you could work from such places all year round?"
+                  }
+            ]
+      },
+      {
+            "professor": "Professor Hong",
+            "course": "education",
+            "question": "The education system is built on the premise that students must be evaluated and assigned grades based on their academic performance. The importance of grades should not be underestimated as they often determine a student's future educational and professional opportunities. However, there has been much debate about the utility of this system. Let's discuss the following: Does grading students promote learning, or does it lead to excessive competition and a feeling of hopelessness?",
+            "students": [
+                  {
+                        "name": "Ralph",
+                        "text": "Providing grades to students is essential to encourage learning. Grades serve as an incentive for student achievement. To be honest, many students are not interested in certain subjects or classes, so they are unlikely to study unless they are graded on their performance."
+                  },
+                  {
+                        "name": "Miranda",
+                        "text": "Grading can foster an overly competitive environment that is unhealthy for students. They feel pressured to perform better than their classmates and they may experience low self-esteem if they don't. When self-esteem is damaged during adolescence, it can have a significant impact on life as an adult."
+                  }
+            ]
+      },
+      {
+            "professor": "Doctor Spencer",
+            "course": "urban planning",
+            "question": "In many major cities, traffic congestion has worsened over the years due to population growth, increased urbanization, and a rise in car ownership. In an attempt to solve this problem, some cities charge congestion fees for driving in certain areas during rush hour. Let's discuss the following: Do you agree that congestion fees should be charged as a way to reduce traffic volumes? Why or why not?",
+            "students": [
+                  {
+                        "name": "Jane",
+                        "text": "I disagree with the idea of congestion fees because they may not be a practical solution in areas where alternative transportation options are limited. For example, a friend of mine works in a city where this policy is in place, and she has no other option but to pay the fee due to a lack of adequate public transportation."
+                  },
+                  {
+                        "name": "Andrew",
+                        "text": "It is imperative to reduce traffic during rush hour, and charging congestion fees is a possible strategy. Roads are so congested during morning and evening commutes, and this drastically increases commute times, thereby lowering the overall quality of life. Furthermore, drivers are more likely to carpool or find alternative transportation methods so that they do not have to pay."
+                  }
+            ]
+      },
+      {
+            "professor": "Doctor Singh",
+            "course": "social media and society",
+            "question": "In the next few weeks, we will examine the positive and negative impacts of social media on society. We use it to communicate with others and get information on various topics. But we have also seen how it can be used to spread misinformation. Before our next lecture, I would like you to discuss the following question: Should the government have a role in regulating social media platforms, or should users have complete freedom of speech?",
+            "students": [
+                  {
+                        "name": "Tim",
+                        "text": "Social media users should have freedom of speech in all circumstances. Social media is a great tool for sharing ideas and seeing how other people think, even if their opinions are different from our own. Without imposing regulations, the government should utilize social media as a platform to understand the unfiltered opinions of citizens."
+                  },
+                  {
+                        "name": "Layla",
+                        "text": "I disagree with Tim. First, it can be hard to tell the difference between what's real and what's fake on social media these days. Second, there is so much harassment and cyberbullying but no consequences for these behaviors. I think some level of government regulation is needed to protect people from misinformation and cyberbullying."
+                  }
+            ]
+      }
+];
+    const limit=6*60;
+    let remaining=limit;
+    let index=0;
+    let taskTwoIndex=0;
+    let taskThreeIndex=0;
+    let taskOneStart=0;
+    let taskOneEnd=10;
+    let taskTwoStart=0;
+    let taskTwoEnd=1;
+    let taskThreeStart=0;
+    let taskThreeEnd=1;
+    let started=false;
+    let done=false;
+    let activeTask='';
+    const responses=questions.map(()=>[]);
+    const taskTwoResponses=taskTwoQuestions.map(()=>'');
+    const taskThreeResponses=taskThreeQuestions.map(()=>'');
+    const timer=document.querySelector('#timer');
+    const progress=document.querySelector('#progress');
+    const menuArea=document.querySelector('#menuArea');
+    const workArea=document.querySelector('#workArea');
+    const reviewArea=document.querySelector('#reviewArea');
+    const finishArea=document.querySelector('#finishArea');
+    const taskTwoArea=document.querySelector('#taskTwoArea');
+    const taskTwoAnswer=document.querySelector('#taskTwoAnswer');
+    const taskTwoCount=document.querySelector('#taskTwoCount');
+    const taskTwoLocalTimer=document.querySelector('#taskTwoLocalTimer');
+    const taskTwoPromptCard=document.querySelector('#taskTwoPromptCard');
+    const taskTwoTo=document.querySelector('#taskTwoTo');
+    const taskTwoSubject=document.querySelector('#taskTwoSubject');
+    const taskThreeArea=document.querySelector('#taskThreeArea');
+    const taskThreeAnswer=document.querySelector('#taskThreeAnswer');
+    const taskThreeCount=document.querySelector('#taskThreeCount');
+    const taskThreePromptCard=document.querySelector('#taskThreePromptCard');
+    const bottomBar=document.querySelector('#bottomBar');
+    const answerBox=document.querySelector('#answerBox');
+    const wordBank=document.querySelector('#wordBank');
+    const feedback=document.querySelector('#feedback');
+    const topBackBtn=document.querySelector('#topBackBtn');
+    const clearBtn=document.querySelector('#clearBtn');
+    const topNextBtn=document.querySelector('#topNextBtn');
+    const menuBtn=document.querySelector('#menuBtn');
+    function sentence(parts){return parts.join(' ').replace(/\s+([,.!?])/g,'$1')}
+    function frameTokens(frame){return frame.split(/\s+/).filter(Boolean)}
+    function isBlankToken(token){return /^_____([,.!?])?$/.test(token)}
+    function tokenPunctuation(token){const match=token.match(/^_____([,.!?])$/);return match?match[1]:''}
+    function responseText(i){
+      const q=questions[i];
+      let blankIndex=0;
+      return sentence(frameTokens(q.frame).map(token=>{
+        if(!isBlankToken(token))return token;
+        const word=responses[i][blankIndex];
+        const punctuation=tokenPunctuation(token);
+        blankIndex+=1;
+        return (word||'_____')+punctuation;
+      }));
+    }
+    function correctText(i){return questions[i].fullAnswer||sentence(questions[i].answer)}
+    function normalizeAnswer(text){return text.toLowerCase().replace(/[.?!]/g,'').replace(/\s+/g,' ').trim()}
+    function isCorrect(i){
+      const q=questions[i];
+      if(responses[i].length!==q.answer.length)return false;
+      return q.answer.every((word,pos)=>normalizeAnswer(responses[i][pos]||'')===normalizeAnswer(word));
+    }
+    function timeText(){const m=Math.floor(remaining/60);const s=String(remaining%60).padStart(2,'0');return m+':'+s}
+    function renderTimer(){
+      const text=timeText();
+      timer.textContent=text;
+      if(activeTask==='task2')taskTwoLocalTimer.textContent=text;
+    }
+    function wordCount(text){
+      const words=text.trim().match(/\b[\w']+\b/g);
+      return words?words.length:0;
+    }
+    function renderTaskTwoCount(){
+      const count=wordCount(taskTwoAnswer.value);
+      taskTwoCount.textContent=count+' '+(count===1?'word':'words');
+    }
+    function renderTaskThreeCount(){
+      const count=wordCount(taskThreeAnswer.value);
+      taskThreeCount.textContent=count+' '+(count===1?'word':'words');
+    }
+    function renderTaskTwoPrompt(){
+      const prompt=taskTwoQuestions[taskTwoIndex];
+      taskTwoPromptCard.innerHTML='<p>You will read some information and use the information to write an email. You will have 7 minutes to write the email.</p><p>'+prompt.situation+'</p><p>'+prompt.instruction+'</p><ul>'+prompt.bullets.map(item=>'<li>'+item+'</li>').join('')+'</ul><p>Write as much as you can and in complete sentences.</p>';
+      taskTwoTo.textContent=prompt.to;
+      taskTwoSubject.textContent=prompt.subject;
+      taskTwoAnswer.value=taskTwoResponses[taskTwoIndex]||'';
+      progress.textContent='Writing TASK 2 - Question '+(taskTwoIndex-taskTwoStart+1)+' of '+(taskTwoEnd-taskTwoStart);
+      topNextBtn.innerHTML=(taskTwoIndex===taskTwoEnd-1?'Finish':'Next')+' <span class="chev">&gt;</span>';
+      renderTaskTwoCount();
+    }
+    function renderTaskThreePrompt(){
+      const prompt=taskThreeQuestions[taskThreeIndex];
+      taskThreePromptCard.innerHTML='<p>A professor has posted a question about a topic and students have responded with their thoughts and ideas. Make a contribution to the discussion.</p><p>You will have 10 minutes to write.</p><p>Your professor is teaching a class on '+prompt.course+'. Write a post responding to the professor&#39;s question.</p><p>In your response, you should do the following.</p><ul><li>Express and support your opinion.</li><li>Make a contribution to the discussion in your own words.</li></ul><p>An effective response will contain at least 100 words.</p><div class="discussion-question"><strong>'+prompt.professor+'</strong><br><br>'+prompt.question+'</div><div class="student-posts">'+prompt.students.map(post=>'<div class="student-post"><strong>'+post.name+'</strong>'+post.text+'</div>').join('')+'</div>';
+      taskThreeAnswer.value=taskThreeResponses[taskThreeIndex]||'';
+      progress.textContent='Writing TASK 3 - Question '+(taskThreeIndex-taskThreeStart+1)+' of '+(taskThreeEnd-taskThreeStart);
+      topNextBtn.innerHTML=(taskThreeIndex===taskThreeEnd-1?'Finish':'Next')+' <span class="chev">&gt;</span>';
+      renderTaskThreeCount();
+    }
+    function startTypeOne(start=0,end=10){
+      if(started)return;
+      started=true;
+      document.body.classList.remove('menu-mode');
+      activeTask='task1';
+      taskOneStart=start;
+      taskOneEnd=end;
+      index=start;
+      menuArea.classList.add('hidden');
+      workArea.classList.remove('hidden');
+      reviewArea.classList.add('hidden');
+      finishArea.classList.add('hidden');
+      taskTwoArea.classList.add('hidden');
+      taskThreeArea.classList.add('hidden');
+      bottomBar.classList.remove('hidden');
+      remaining=limit;
+      renderTimer();
+      render();
+    }
+    function startTaskTwo(start=0,end=1){
+      started=true;
+      document.body.classList.remove('menu-mode');
+      activeTask='task2';
+      taskTwoStart=start;
+      taskTwoEnd=end;
+      done=false;
+      menuArea.classList.add('hidden');
+      workArea.classList.add('hidden');
+      reviewArea.classList.add('hidden');
+      finishArea.classList.add('hidden');
+      taskTwoArea.classList.remove('hidden');
+      taskThreeArea.classList.add('hidden');
+      bottomBar.classList.remove('hidden');
+      taskTwoIndex=start;
+      remaining=7*60;
+      renderTimer();
+      topBackBtn.disabled=false;
+      clearBtn.disabled=false;
+      taskTwoAnswer.disabled=false;
+      renderTaskTwoPrompt();
+      taskTwoAnswer.focus();
+    }
+    function startTaskThree(start=0,end=1){
+      started=true;
+      document.body.classList.remove('menu-mode');
+      activeTask='task3';
+      taskThreeStart=start;
+      taskThreeEnd=end;
+      done=false;
+      menuArea.classList.add('hidden');
+      workArea.classList.add('hidden');
+      reviewArea.classList.add('hidden');
+      finishArea.classList.add('hidden');
+      taskTwoArea.classList.add('hidden');
+      taskThreeArea.classList.remove('hidden');
+      bottomBar.classList.remove('hidden');
+      taskThreeIndex=start;
+      remaining=10*60;
+      renderTimer();
+      topBackBtn.disabled=false;
+      clearBtn.disabled=false;
+      taskThreeAnswer.disabled=false;
+      renderTaskThreePrompt();
+      taskThreeAnswer.focus();
+    }
+    function showMenu(){
+      started=false;
+      done=false;
+      document.body.classList.add('menu-mode');
+      activeTask='';
+      index=0;
+      taskOneStart=0;
+      taskOneEnd=10;
+      taskTwoIndex=0;
+      taskThreeIndex=0;
+      taskTwoStart=0;
+      taskTwoEnd=1;
+      taskThreeStart=0;
+      taskThreeEnd=1;
+      remaining=limit;
+      responses.forEach(answer=>answer.splice(0));
+      menuArea.classList.remove('hidden');
+      workArea.classList.add('hidden');
+      taskTwoArea.classList.add('hidden');
+      taskThreeArea.classList.add('hidden');
+      reviewArea.classList.add('hidden');
+      finishArea.classList.add('hidden');
+      bottomBar.classList.add('hidden');
+      progress.textContent='Writing Menu';
+      timer.textContent='Select a task';
+      taskTwoLocalTimer.textContent='7:00';
+      topNextBtn.innerHTML='Start <span class="chev">&gt;</span>';
+      topBackBtn.disabled=false;
+      clearBtn.disabled=false;
+      topNextBtn.disabled=false;
+      taskTwoAnswer.disabled=false;
+      renderTaskTwoCount();
+      taskThreeAnswer.disabled=false;
+      renderTaskThreeCount();
+    }
+    function render(){
+      const q=questions[index];
+      progress.textContent='Question '+(index-taskOneStart+1)+' of '+(taskOneEnd-taskOneStart);
+      document.querySelector('#promptLine').innerHTML='<div class="question-row"><span class="question-num">'+(index-taskOneStart+1)+'.</span><span>'+q.context+'</span></div><div class="sentence-frame">'+q.frame+'</div><div class="slash-list">'+q.words.join(' / ')+'</div>';
+      feedback.textContent='';
+      feedback.className='feedback';
+      topBackBtn.disabled=index===taskOneStart;
+      topNextBtn.innerHTML=(index===taskOneEnd-1?'Finish':'Next')+' <span class="chev">&gt;</span>';
+      answerBox.innerHTML='';
+      let blankIndex=0;
+      frameTokens(q.frame).forEach(token=>{
+        if(!isBlankToken(token)){
+          const fixed=document.createElement('span');
+          fixed.className='fixed-word';
+          fixed.textContent=token;
+          answerBox.appendChild(fixed);
+          return;
+        }
+        const pos=blankIndex;
+        const punctuation=tokenPunctuation(token);
+        blankIndex+=1;
+        const slot=document.createElement('div');
+        slot.className='slot'+(responses[index][pos]?'':' empty');
+        if(responses[index][pos]){
+          const btn=document.createElement('button');
+          btn.className='chip';
+          btn.type='button';
+          btn.textContent=responses[index][pos];
+          btn.dataset.removePos=String(pos);
+          slot.appendChild(btn);
+        }
+        answerBox.appendChild(slot);
+        if(punctuation){
+          const fixed=document.createElement('span');
+          fixed.className='fixed-word';
+          fixed.textContent=punctuation;
+          answerBox.appendChild(fixed);
+        }
+      });
+      wordBank.innerHTML='';
+      q.words.forEach(word=>{
+        const used=responses[index].filter(w=>w===word).length;
+        const available=q.words.filter(w=>w===word).length;
+        const btn=document.createElement('button');
+        btn.className='chip'+(used>=available?' used':'');
+        btn.type='button';
+        btn.textContent=word;
+        btn.dataset.word=word;
+        btn.disabled=used>=available;
+        wordBank.appendChild(btn);
+      });
+    }
+    function finish(){
+      if(done)return;
+      done=true;
+      document.body.classList.remove('menu-mode');
+      const activeQuestions=questions.slice(taskOneStart,taskOneEnd);
+      const correct=activeQuestions.reduce((sum,_,offset)=>sum+(isCorrect(taskOneStart+offset)?1:0),0);
+      workArea.classList.add('hidden');
+      reviewArea.classList.remove('hidden');
+      progress.textContent='Answer Review';
+      timer.textContent='Complete';
+      document.querySelector('#scoreText').textContent=correct+' / '+activeQuestions.length;
+      document.querySelector('#answerList').innerHTML=activeQuestions.map((q,offset)=>{
+        const i=taskOneStart+offset;
+        const ok=isCorrect(i);
+        return '<div class="answer-item '+(ok?'ok':'bad')+'"><div class="answer-q">Q'+(offset+1)+'</div><div><strong>'+(ok?'Correct':'Incorrect')+'</strong><div class="small">Your: '+(responses[i].length?responseText(i):'-')+'</div><div class="small">Answer: '+correctText(i)+'</div></div></div>';
+      }).join('');
+      topBackBtn.disabled=true;
+      clearBtn.disabled=true;
+      topNextBtn.disabled=false;
+      topNextBtn.innerHTML='Menu <span class="chev">&gt;</span>';
+    }
+    function showFinalFinish(){
+      done=true;
+      started=false;
+      document.body.classList.remove('menu-mode');
+      activeTask='';
+      menuArea.classList.add('hidden');
+      workArea.classList.add('hidden');
+      taskTwoArea.classList.add('hidden');
+      taskThreeArea.classList.add('hidden');
+      reviewArea.classList.add('hidden');
+      finishArea.classList.remove('hidden');
+      bottomBar.classList.add('hidden');
+      progress.textContent='Task Complete';
+      timer.textContent='Complete';
+      topBackBtn.disabled=true;
+      topNextBtn.disabled=true;
+      clearBtn.disabled=true;
+    }
+    function goNext(){
+      if(done&&progress.textContent==='Answer Review'){showMenu();return}
+      if(activeTask==='task2'){
+        taskTwoResponses[taskTwoIndex]=taskTwoAnswer.value;
+        if(taskTwoIndex<taskTwoEnd-1){
+          taskTwoIndex+=1;
+          remaining=7*60;
+          renderTimer();
+          renderTaskTwoPrompt();
+          taskTwoAnswer.focus();
+          return;
+        }
+        showFinalFinish();
+        return;
+      }
+      if(activeTask==='task3'){
+        taskThreeResponses[taskThreeIndex]=taskThreeAnswer.value;
+        if(taskThreeIndex<taskThreeEnd-1){
+          taskThreeIndex+=1;
+          remaining=10*60;
+          renderTimer();
+          renderTaskThreePrompt();
+          taskThreeAnswer.focus();
+          return;
+        }
+        showFinalFinish();
+        return;
+      }
+      if(index>=taskOneEnd-1){finish();return}
+      index+=1;
+      render();
+    }
+    function goBack(){
+      if(activeTask==='task2'){
+        taskTwoResponses[taskTwoIndex]=taskTwoAnswer.value;
+        if(taskTwoIndex>taskTwoStart){
+          taskTwoIndex-=1;
+          remaining=7*60;
+          renderTimer();
+          renderTaskTwoPrompt();
+          return;
+        }
+        showMenu();
+        return;
+      }
+      if(activeTask==='task3'){
+        taskThreeResponses[taskThreeIndex]=taskThreeAnswer.value;
+        if(taskThreeIndex>taskThreeStart){
+          taskThreeIndex-=1;
+          remaining=10*60;
+          renderTimer();
+          renderTaskThreePrompt();
+          return;
+        }
+        showMenu();
+        return;
+      }
+      if(index>taskOneStart){index-=1;render()}
+    }
+    topBackBtn.onclick=goBack;
+    clearBtn.onclick=()=>{
+      if(activeTask==='task2'){taskTwoAnswer.value='';taskTwoResponses[taskTwoIndex]='';renderTaskTwoCount();return}
+      if(activeTask==='task3'){taskThreeAnswer.value='';taskThreeResponses[taskThreeIndex]='';renderTaskThreeCount();return}
+      responses[index]=[];
+      render();
+    };
+    topNextBtn.onclick=()=>{if(!started)startTypeOne();else goNext()};
+    menuBtn.onclick=showMenu;
+    document.querySelector('#typeOneTestSixBtn').onclick=()=>startTypeOne(0,10);
+    document.querySelector('#taskTwoTestSixBtn').onclick=()=>startTaskTwo(0,1);
+    document.querySelector('#taskThreeTestSixBtn').onclick=()=>startTaskThree(0,1);
+    document.querySelector('#typeOneTestSevenBtn').onclick=()=>startTypeOne(10,20);
+    document.querySelector('#taskTwoTestSevenBtn').onclick=()=>startTaskTwo(1,2);
+    document.querySelector('#taskThreeTestSevenBtn').onclick=()=>startTaskThree(1,2);
+    document.querySelector('#typeOneTestThreeBtn').onclick=()=>startTypeOne(20,30);
+    document.querySelector('#taskTwoTestThreeBtn').onclick=()=>startTaskTwo(2,3);
+    document.querySelector('#taskThreeTestThreeBtn').onclick=()=>startTaskThree(2,3);
+    document.querySelector('#typeOneTestFourBtn').onclick=()=>startTypeOne(30,40);
+    document.querySelector('#taskTwoTestFourBtn').onclick=()=>startTaskTwo(3,4);
+    document.querySelector('#taskThreeTestFourBtn').onclick=()=>startTaskThree(3,4);
+    document.querySelector('#typeOneTestFiveBtn').onclick=()=>startTypeOne(40,50);
+    document.querySelector('#taskTwoTestFiveBtn').onclick=()=>startTaskTwo(4,5);
+    document.querySelector('#taskThreeTestFiveBtn').onclick=()=>startTaskThree(4,5);
+    taskTwoAnswer.addEventListener('input',()=>{
+      taskTwoResponses[taskTwoIndex]=taskTwoAnswer.value;
+      renderTaskTwoCount();
+    });
+    taskThreeAnswer.addEventListener('input',()=>{
+      taskThreeResponses[taskThreeIndex]=taskThreeAnswer.value;
+      renderTaskThreeCount();
+    });
+    answerBox.onclick=(event)=>{
+      const btn=event.target.closest('button[data-remove-pos]');
+      if(!btn)return;
+      responses[index].splice(Number(btn.dataset.removePos),1);
+      render();
+    };
+    wordBank.onclick=(event)=>{
+      const btn=event.target.closest('button[data-word]');
+      if(!btn||btn.disabled)return;
+      const q=questions[index];
+      if(responses[index].length>=q.answer.length){
+        feedback.textContent='The sentence blanks are full. Click a word in the answer box to remove it.';
+        feedback.className='feedback bad';
+        return;
+      }
+      responses[index].push(btn.dataset.word);
+      render();
+    };
+    setInterval(()=>{
+      if(done||!started)return;
+      if(activeTask!=='task1'&&activeTask!=='task2'&&activeTask!=='task3')return;
+      remaining-=1;
+      renderTimer();
+      if(remaining<=0){
+        if(activeTask==='task1')finish();
+        else if(activeTask==='task2')goNext();
+        else if(activeTask==='task3')goNext();
+      }
+    },1000);
+  </script>
+</body>
+</html>
